@@ -1,0 +1,22 @@
+import React, { useState, lazy, Suspense } from 'react';
+
+const Dropdown = lazy(() => import('./Dropdown'));
+
+export default function LanguageDropdown() {
+    const [isOpen, setIsOpen] = useState(false);
+
+    const toggleDropdown = () => {
+        setIsOpen(!isOpen);
+    };
+
+    return (
+        <div className="dropdown" onClick={toggleDropdown}>
+            <button className="btn btn-secondary dropdown-toggle" type="button">
+                Language
+            </button>
+            <Suspense fallback={<div>Loading...</div>}>
+                {isOpen && <Dropdown />}
+            </Suspense>
+        </div>
+    );
+}
